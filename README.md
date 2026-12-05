@@ -1,8 +1,19 @@
 # Place Laurier — Sprint 1
 AI tools were used to support brainstorming, code development, debugging, and data analysis. The notebook was subsequently executed and tested by the student.
 
-## Reproduce
-Install Python and run `pip install -r requirements.txt`. Copy the seven supplied CSVs into `data/raw/` locally. From the repository root run `jupyter notebook` and open `notebooks/eda_place_laurier.ipynb`, then Run All. SQL examples are in `sql/eda_queries.sql`; Neon credentials are required to run them and were not available for verification.
+## Reproduce the CSV analysis
+Install Python and run `pip install -r requirements.txt`. Copy the seven supplied CSVs into `data/raw/` locally. From the repository root run `jupyter notebook` and open `notebooks/eda_place_laurier.ipynb`, then Run All.
+
+## Neon PostgreSQL setup
+Neon project: `Place-Laurier`; organization: `org-odd-cloud-52050255`; database: `place_laurier`; branch: `main`. The `laurier_raw` schema has been created. Raw CSV tables are **not yet loaded**.
+
+For local development, copy `.env.example` to `.env` and replace the placeholder `DATABASE_URL` with the pooled connection string copied from Neon Console > Connect (select the `place_laurier` database). Keep `.env` private; it is ignored by Git. Then run:
+
+```bash
+python sql/check_neon_connection.py
+```
+
+The SQL queries in `sql/eda_queries.sql` require the seven CSV datasets to be imported as tables under `laurier_raw` first. SQL has **not yet** been executed or numerically reconciled against the Python notebook.
 
 ## Privacy and limitations
-Do not commit raw customer data (identifiers, city, language, postal information) or credentials. Only aggregated results are published. CSV execution succeeded. SQL fact-table parity, full audit reconciliation and all requested comparison tests have not been independently verified. No cloud deployment attempted.
+Do not commit raw customer data (identifiers, city, language, postal information) or credentials. Only aggregated results are published. CSV execution succeeded. SQL fact-table parity, full audit reconciliation, and all requested comparison tests have not been independently verified. No cloud deployment attempted.
