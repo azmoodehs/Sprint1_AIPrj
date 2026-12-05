@@ -1,5 +1,5 @@
 -- Place Laurier Sprint 1 | PostgreSQL exploratory analysis
--- AI-assisted SQL development. Not yet executed against Neon.
+-- AI-assisted SQL development. Executed successfully against Neon: temporary view and all seven queries.
 -- Assumes typed timestamp/date columns and unique product/customer keys.
 -- Temporary view: run in the same session as the queries below.
 CREATE OR REPLACE TEMP VIEW sprint1_order_fact AS
